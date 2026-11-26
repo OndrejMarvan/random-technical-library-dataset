@@ -1,0 +1,10 @@
+output/**
+!output/.gitkeep
+!output/kaggle/
+!output/kaggle/README.md
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+*.csv
+*.csv.gz
+CLAUDE_CODE_BRIEF.md
