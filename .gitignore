@@ -2,9 +2,11 @@ output/**
 !output/.gitkeep
 !output/kaggle/
 !output/kaggle/README.md
+!output/kaggle/dataset-metadata.json
 .ipynb_checkpoints/
 __pycache__/
 .venv/
 *.csv
 *.csv.gz
+*.parquet
 CLAUDE_CODE_BRIEF.md

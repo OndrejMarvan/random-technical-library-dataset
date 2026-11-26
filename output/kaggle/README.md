@@ -14,6 +14,8 @@ and forecasting. It looks like the export of a real people-counting system, prob
 | file | rows | content |
 |---|---|---|
 | `rtl_occupancy_15min.csv` | 210,317 | headcount and turnstile counts per zone, every 15 minutes, 2024-2025 |
+| `rtl_occupancy_15min.parquet` | 210,317 | the same table as Parquet, with typed columns |
+| `rtl_wifi_hourly.csv` | 17,534 | connected Wi-Fi devices in the whole building, every hour |
 | `rtl_weather_daily.csv` | 731 | daily weather for the same period |
 
 ## The three zones
@@ -40,6 +42,13 @@ They are not listed here on purpose: reconstructing them is one of the tasks.
 | `entries` | people counted entering the zone during the slot, from the turnstiles |
 | `exits` | people counted leaving the zone during the slot, from the turnstiles |
 
+`rtl_wifi_hourly.csv`
+
+| column | description |
+|---|---|
+| `timestamp` | start of the hour, local Prague time, no UTC offset |
+| `connected_devices` | average number of devices connected to the building Wi-Fi during the hour, all zones together |
+
 `rtl_weather_daily.csv`
 
 | column | description |
@@ -54,37 +63,47 @@ They are not listed here on purpose: reconstructing them is one of the tasks.
 
 - **Timestamps are local time.** The spring daylight saving change skips an hour and the autumn one
   repeats an hour, so one day a year has 92 slots per zone and one has 100. These are real, not errors.
-- **Occupancy and turnstiles are separate systems.** Entries minus exits will not always add up to the
-  change in occupancy.
+- **Three separate systems.** Occupancy sensors, turnstiles and Wi-Fi are independent. Entries minus
+  exits will not always add up to the change in occupancy, and each system fails in its own way.
 - Every zone is listed in every slot, including when it is closed. A closed zone should read 0.
 - The data has not been cleaned. Expect missing slots, duplicates, inconsistent labels and values that
   cannot be right.
+- Czech public holidays are listed at <https://en.wikipedia.org/wiki/Public_holidays_in_the_Czech_Republic>.
 
 ## Tasks
 
-1. Clean the data: zone labels, duplicates, missing slots, impossible values. Which duplicates are real errors and which are not?
-2. Describe daily, weekly and yearly patterns. Build a weekday by hour heatmap per zone.
-3. Reconstruct each zone's opening hours and how they change over the year.
-4. Find the Czech public holidays. On which is the library closed, and on which does it use weekend hours? Compare with the official list.
-5. Label every day as teaching, exams or break, using the data only.
-6. The library stays busy for part of the summer. Who is using it, and when does their exam period end?
-7. Find the days when the counting or turnstile system failed. Describe each failure type.
-8. Find the one-off events.
-9. Find the days with reduced capacity.
-10. Compare the two years. Which patterns move with the calendar and which stay fixed?
-11. When is the library full? Share of open hours at or near capacity, by period.
-12. Is the after hours room big enough? Estimate unmet night demand during exams.
-13. Recommend staffing or opening hours changes.
-14. Join the weather file. Does rain or heat change attendance, and by how much?
-15. Is there a long-term trend once seasonality is removed?
-16. Forecast A: train on 2024, forecast all of 2025. Report MAE and RMSE.
-17. Forecast B: train up to 31 October 2025, forecast November and December.
-18. Build an anomaly detector and see how many of the task 7 problems it catches.
+Levels are a rough guide: 🟢 beginner, 🟡 intermediate, 🔴 advanced.
+
+1. 🟢 Clean the data: zone labels, duplicates, missing slots, impossible values. Which duplicates are real errors and which are not?
+2. 🟢 Describe daily, weekly and yearly patterns. Build a weekday by hour heatmap per zone.
+3. 🟢 Reconstruct each zone's opening hours and how they change over the year.
+4. 🟢 Find the Czech public holidays. On which is the library closed, and on which does it use weekend hours? Compare with the official list.
+5. 🟡 Label every day as teaching, exams or break, using the data only.
+6. 🟡 The library stays busy for part of the summer. Who is using it, and when does their exam period end?
+7. 🟡 Find the days when the counting or turnstile system failed. Describe each failure type.
+8. 🔴 Find the one-off events.
+9. 🟡 Find the days with reduced capacity.
+10. 🟢 Compare the two years. Which patterns move with the calendar and which stay fixed?
+11. 🟡 When is the library full? Share of open hours at or near capacity, by period.
+12. 🔴 Is the after hours room big enough? Estimate unmet night demand during exams.
+13. 🔴 Recommend staffing or opening hours changes.
+14. 🟢 Join the weather file. Does rain or heat change attendance, and by how much?
+15. 🟡 Is there a long-term trend once seasonality is removed?
+16. 🟡 Forecast A: train on 2024, forecast all of 2025. Report MAE and RMSE.
+17. 🔴 Forecast B: train up to 31 October 2025, forecast November and December.
+18. 🔴 Build an anomaly detector and see how many of the task 7 problems it catches.
+19. 🟡 Use the Wi-Fi file to fill the gaps in the occupancy data. How good is the reconstruction?
+20. 🔴 Where do Wi-Fi and the counters disagree, and which system is wrong each time?
+
+## Checking your answers
+
+The generator writes an answer key (true calendar, every injected event and problem, clean data) next to
+the dataset, and the repository has a `score.py` script that grades your day labels, anomaly days,
+event days and forecasts against it. Try the tasks before you look.
 
 ## Provenance and licence
 
 Generated with `SEED = 2025`. Running the notebook with the same seed reproduces these files exactly.
-The answer key (true calendar, injected events and problems, and the clean data) is produced by the same
-notebook but is not part of this dataset. Try the tasks before you run the generator.
+The answer key is produced by the same notebook but is not part of this dataset.
 
 Licence: CC0 1.0 (public domain dedication).
