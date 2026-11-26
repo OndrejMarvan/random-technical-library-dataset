@@ -84,6 +84,10 @@ answer key stays out of the published dataset, so the tasks in the data card can
 4. Add `assets/cover.png` as the dataset image, and publish `rtl_starter.ipynb` as a notebook on the
    dataset page.
 
+Optional illustrations: save any of `hero.png`, `exam_season.png`, `night_room.png` and `systems.png`
+into `assets/`, push them, and rerun the last cell of the generator. The data card then shows them
+(served from GitHub) with a note that they are AI-generated.
+
 ## Checking answers
 
 ```bash
